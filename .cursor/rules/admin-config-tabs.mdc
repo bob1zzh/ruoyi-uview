@@ -1,0 +1,62 @@
+---
+description: 后台配置/协议类多板块页面统一用 el-tabs 切换
+globs: spring2+v3/ruoyi-ui/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# 后台多板块配置页：Tab 切换
+
+适用于后台「协议管理」「系统配置合集」「多种设置挤在同一菜单」这类页面。
+
+## 何时必须用 Tab
+
+同一菜单下同时存在 **2 类及以上** 异质内容时，用 `el-tabs` 分栏，不要上下堆叠：
+
+| 类型 | 例子 |
+|------|------|
+| 单项设置 | 预设头像、开关、奖励比例表单 |
+| 协议/富文本列表 | 用户协议、隐私协议 CRUD 表格 |
+| 其它独立配置块 | 分销参数、客服文案等 |
+
+反例：协议列表上面再挂一张大卡片（如当前预设头像）——应改成 Tab。
+
+## 推荐结构
+
+```vue
+<template>
+  <div class="app-container">
+    <el-tabs v-model="activeTab">
+      <el-tab-pane label="协议管理" name="agreement">
+        <!-- 查询 + 表格 + 分页 + 弹窗 -->
+      </el-tab-pane>
+      <el-tab-pane label="预设头像" name="avatar">
+        <!-- 单项表单 + 保存 -->
+      </el-tab-pane>
+      <!-- 更多板块继续加 pane -->
+    </el-tabs>
+  </div>
+</template>
+
+<script setup lang="ts">
+const activeTab = ref('agreement')
+</script>
+```
+
+## 约定
+
+1. **默认 Tab**：主业务优先（如协议列表），单项设置放后面
+2. **懒加载**：切到某 Tab 再请求该 Tab 数据；不要一进页把所有接口打满
+3. **命名**：`activeTab` + 有意义的 `name`（英文短词：`agreement` / `avatar` / `reward`）
+4. **样式**：沿用 `app-container`；Tab 内仍用现有搜索栏、表格、分页模式，不另起一套布局
+5. **权限**：若某板块无权限，隐藏对应 `el-tab-pane`，不要留空白 Tab
+
+## 禁止
+
+- ❌ 多个大 `el-card` 纵向堆在同一页当「分区」
+- ❌ 用路由跳转拆成很多菜单，却只是同一配置域的小表单
+- ❌ Tab 只换标题、内容仍混在一个超长表单里
+
+## 适用范围
+
+- 全局：写/改 **后台管理端**（`ruoyi-ui`）配置类、协议类、合集设置页时遵守
+- 纯单表 CRUD（只有一张列表）不必强行加 Tab

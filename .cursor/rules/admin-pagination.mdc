@@ -1,0 +1,46 @@
+---
+description: 后台 POST 列表分页须同步 pageNum/pageSize 到 URL query
+globs: spring2+v3/**/*.{vue,ts,java}
+alwaysApply: false
+---
+# 后台列表分页约定
+
+## 根因
+
+若依 `startPage()` / `TableSupport` **只读 URL 查询参数**（`pageNum`、`pageSize`），不读 JSON body。
+
+本项目 APP 后台列表多为：
+
+```ts
+request({ url: '/api/xxx/list', method: 'post', data: query }) // query 含 pageNum/pageSize
+```
+
+若不把分页同步到 query，PageHelper 会一直落在默认 **第 1 页 / 每页 10 条**，翻页与改 pageSize 无效。
+
+## 正确做法（已落地，勿拆掉）
+
+统一在 `直播商城后台/ruoyi-ui/src/utils/request.ts` 请求拦截器中：
+
+- POST/PUT 且 `data` 为对象时
+- 若含 `pageNum` / `pageSize`（及可选 `orderByColumn` / `isAsc` / `reasonable`）
+- **同步写入 `config.params`**，供后端 `ServletUtils.getParameter` 读取
+
+新增/修改列表接口时：
+
+1. **前端**：`queryParams` 继续带 `pageNum`、`pageSize`，经 `data: query` 提交即可（拦截器会同步到 query）
+2. **不要**删掉或绕过上述拦截器同步逻辑
+3. **后端**列表继续：`startPage()` → 查库 → `getDataTable(list)` 返回 `TableDataInfo`
+4. 下拉全量等需要超大 `pageSize`（如 200）时，同样走带 `pageNum`/`pageSize` 的 list；或单独提供无分页 `/options` 接口
+
+## 禁止
+
+```ts
+// ❌ 另起一套 request、或 POST 列表却故意不带 pageNum/pageSize
+// ❌ 后端 list 不用 startPage，却返回“假分页”total
+// ❌ 以为改某个页面的 pagination 组件就能修好全站——根因在 request ↔ startPage
+```
+
+## 自检
+
+- 翻到第 2 页，接口 URL 是否带 `?pageNum=2&pageSize=10`（或等价 query）
+- 响应 `total` 是否大于当前 `rows.length` 时，翻页是否换数据

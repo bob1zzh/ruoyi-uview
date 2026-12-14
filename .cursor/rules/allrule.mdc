@@ -1,0 +1,146 @@
+---
+description: UniApp/uview-next 前端开发规范（仅小程序端）
+globs: v3-uview-next/**/*.{vue,js,ts,scss,css}
+alwaysApply: false
+---
+
+# uviewNext+v2 项目开发规范
+
+## 代码质量原则
+
+- **DRY**：相同逻辑只写一处，优先复用 `this.$tools`、`this.$request` 及已有方法
+- **单一职责**：函数/组件只做一件事，命名与行为一致
+- **KISS**：选最简单可行的实现，避免过度抽象
+- **YAGNI**：只实现当前需要的功能，不为假想需求提前编码
+- **最少惊讶**：代码行为符合命名与项目惯例，避免隐蔽副作用
+- **童子军规则**：改动范围内顺手让代码更清晰，但不扩大无关重构
+
+## 技术栈
+
+- **框架**: UniApp
+- **UI 库**: uview-next（uni_modules/uview-next）
+- **样式**: SCSS，使用 rpx 作为响应式单位
+- **API**: uni.*（uni.navigateTo、uni.switchTab、uni.getStorageSync 等）
+- **请求封装**: `this.$request` 全局调用接口
+- **工具方法**: `this.$tools`（utils/tools.js 全局挂载）
+
+## Vue 组件规范
+
+- 使用 **Options API**（export default），保持与现有代码风格一致
+- 页面结构：`<template>` → `<script>` → `<style>`
+- 静态资源路径使用 `/static/` 前缀
+- 命名保持一致，不使用已废弃 API
+
+## uview-next 使用约定
+
+### u-navbar 规范
+
+- **禁止使用右侧插槽**（不使用 `#right` 插槽）
+- **必须设置** `titleStyle="font-size: 36rpx; color: #000; font-weight: bold"`
+
+```vue
+<u-navbar title="标题" titleStyle="font-size: 36rpx; color: #000; font-weight: bold" ... />
+```
+
+- 其他常用属性：safeAreaInsetTop、placeholder、bgColor、leftIcon
+- 图标：`<u-icon name="arrow-right" size="16" color="#999">`
+- 优先使用 uview 组件，避免重复造轮子
+
+### u-popup / 浮层规范
+
+- `u-popup`、`u-modal`、`u-action-sheet`、`u-picker` 等带遮罩组件，**必须放在页面 template 最底部**
+- **禁止**写在列表 `v-for` 内部或页面中部，避免遮挡、点不透
+- 关闭时务必在 `@close` 中把 `show` 设为 `false`
+
+## 接口与数据渲染规范
+
+- **接口请求**：统一使用全局 `this.$request` 调用
+- 接口返回数据在 `res.data`，**统一赋值给 form**：`this.form = res.data`
+- **提示文案**：优先使用接口返回的 `res.msg`，无 `msg` 时再写兜底文案
+- 页面渲染使用 **v-for 循环**，遍历变量为 `item`
+
+```javascript
+const res = await this.$request({ url: '/xxx', method: 'GET' })
+if (res.code === 0) {
+  this.form = res.data
+  this.$tools.showToast(res.msg || '操作成功')
+} else {
+  this.$tools.showToast(res.msg || '操作失败')
+}
+```
+
+```vue
+<view v-for="(item, index) in form" :key="index">
+  <text>{{ item.字段名 }}</text>
+</view>
+```
+
+- 列表数据同理：`this.list = res.data`，模板中 `v-for="(item, index) in list"`
+
+## tools 工具方法规范（this.$tools）
+
+统一使用 `this.$tools`，**禁止**在对应场景下直接用 uni 原生 API：
+
+| 场景 | 方法 |
+|------|------|
+| 上传文件/图片 | `this.$tools.upload(filePath)` |
+| 轻提示 | `this.$tools.showToast(txt)`，**优先传 `res.msg`** |
+| 图片地址 | `this.$tools.fixImage(path)` |
+| 跳转下一页 | `this.$tools.goNext(url)` |
+| 跳转 TabBar | `this.$tools.goSwitchTab(url)` |
+
+```javascript
+const res = await this.$tools.upload(tempFilePath)
+this.$tools.showToast(res.msg || '操作成功')
+this.$tools.goNext('/pages/detail/detail?id=1')
+```
+
+```vue
+<image :src="$tools.fixImage(item.avatar)" />
+```
+
+## 页面跳转规范
+
+```javascript
+this.$tools.goNext('/pagesTo/mine/me')
+this.$tools.goSwitchTab('/pages/tabbar/index')
+```
+
+## 样式规范
+
+- 使用 rpx 单位，适配多端
+- 公共样式已引入：`@/uni_modules/uview-next/index.scss`、`@/utils/eightysix.css`
+- 页面容器：`min-height: 100vh`，背景色 `#F8F8F8` 或 `#f5f5f5`
+
+### Flex 布局注意（避免页面空白不显示）
+
+小程序 / App 端 **严禁** 使用 `flex: 1` + `height: 0`（或 `flex: 1; height: 0;`）组合，高度会被算成 0，整页或内容区空白不显示。
+
+- **禁止**：`flex: 1` 与 `height: 0` / `height:0` 同时出现在同一元素
+- **禁止**：页面主容器、内容区使用 `flex: 0` 或单独写 `height: 0` 压扁布局
+- **允许**：仅用 `flex: 1` 占满剩余空间；若需内部滚动，用 `min-height: 0`（不是 `height: 0`），且只加在可滚动子区域
+- 页面根容器优先：`min-height: 100vh` + `display: flex; flex-direction: column`，主内容区用 `flex: 1` 撑开
+
+```css
+/* ❌ 小程序/App 整页空白，严禁 */
+.page { display: flex; flex-direction: column; height: 100vh; }
+.content { flex: 1; height: 0; }
+
+/* ❌ 同样会导致不显示 */
+.content { flex: 0; height: 0; }
+
+/* ✅ 推荐 */
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.content { flex: 1; } /* 占满剩余高度 */
+.scroll { flex: 1; min-height: 0; } /* 仅内部滚动区可用 min-height:0 */
+```
+
+## 项目结构
+
+- 保持目录清晰：`pages/`、`pagesTo/`、`components/`、`utils/`、`static/`
+- 文件与目录命名有意义，不随意新增无关文件
+
+## 调试与测试
+
+- 关键逻辑可加 `console.log` 便于排查，上线前注意清理
+- 新增功能需自测通过后再交付

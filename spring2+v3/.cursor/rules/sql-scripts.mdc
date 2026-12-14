@@ -1,0 +1,103 @@
+﻿---
+description: 吉隆坡商城 SQL 脚本编写规范（菜单、表结构、增量脚本、UTF-8 编码）
+globs: "{ruoyi-app/src/main/resources/sql/**/*.sql,sql/**/*.sql}"
+alwaysApply: false
+---
+
+# SQL 脚本规范
+
+## 文件位置
+
+- 增量/一次性脚本放在 `ruoyi-app/src/main/resources/sql/`
+- 命名：`add_功能名.sql`、`update_功能名.sql`，全量初始化用 `app_模块名.sql`
+
+## 脚本头部
+
+每个脚本必须包含注释说明：
+
+```sql
+-- ================================================
+-- 脚本标题
+-- 作用：
+-- 1. ...
+-- 2. ...
+-- 执行方式：在数据库客户端中手动执行
+-- ================================================
+```
+
+## 菜单脚本规则
+
+1. 使用变量缓存 ID：`SET @parentId = (...)`，避免硬编码 menu_id
+2. 先查父菜单，支持 `menu_name + menu_type + parent_id` 或 `path` 兜底
+3. 插入菜单用 `INSERT ... SELECT ... FROM DUAL WHERE NOT EXISTS`，保证可重复执行
+4. 插入后用 `UPDATE sys_menu SET ... WHERE menu_id = @xxx` 同步 path、component、perms
+5. 权限按钮：`menu_type = 'F'`，`perms` 格式 `app:模块:动作`
+6. 页面菜单：`menu_type = 'C'`，`component` 格式 `app/模块/index`
+7. 目录菜单：`menu_type = 'M'`，`component = 'Layout'`
+8. 超级管理员授权：向 `sys_role_menu` 插入，`NOT EXISTS` 防重复
+9. 脚本末尾可加 `SELECT` 校验执行结果
+
+## 表结构脚本规则
+
+1. 不使用 `DROP TABLE` 除非是全量初始化脚本
+2. 增量字段用 `ALTER TABLE`，并判断列是否存在（或单独说明仅执行一次）
+3. 字段、表注释写完整
+4. 金额字段使用 `decimal(10,2)`
+
+## 禁止事项
+
+- 不要在脚本中写数据库连接账号密码
+- 不要使用 `DELETE FROM sys_menu` 大范围清菜单（全量脚本除外）
+- 不要依赖 `LAST_INSERT_ID()` 做幂等脚本，优先 `SELECT menu_id` 回查
+
+## UTF-8 编码与写入规则（必遵）
+
+### 文件保存
+
+- SQL 文件必须以 **UTF-8** 编码保存（Navicat 显示为 `65001`）
+- 禁止用 GBK / GB2312 / ANSI 保存后再改扩展名
+- 写入或修改 SQL 后，确认中文注释、菜单名、字段 COMMENT 显示正常，无乱码（如 `???`、`ͼƬ`）
+
+### 脚本开头（含中文时必须加）
+
+在注释块之后、第一条业务 SQL 之前，固定写入：
+
+```sql
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;  -- 建表/删表脚本需要；纯菜单脚本可省略第二行
+```
+
+执行脚本前，客户端连接字符集也必须是 `utf8mb4`，避免 INSERT 中文入库乱码。
+
+### 建表与字段
+
+- 表级：`DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci`
+- 含中文的 varchar/text 字段建议显式声明：
+
+```sql
+`menu_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '菜单名称'
+```
+
+- 新建表统一用 `utf8mb4`，不要用 `utf8`（MySQL 的 utf8 实为 utf8mb3，不支持 emoji）
+
+### 中文数据写入
+
+- 直接写 UTF-8 中文字符串，不要用错误编码转义：
+
+```sql
+-- ✅ 正确
+INSERT INTO sys_menu (menu_name, ...) VALUES ('充值记录', ...);
+
+-- ❌ 错误：GBK 误存、十六进制乱码、或注释/字段名已乱码仍继续写入
+INSERT INTO sys_menu (menu_name, ...) VALUES ('????', ...);
+```
+
+- `WHERE menu_name = '用户管理'` 等条件中的中文必须与库中已有数据编码一致
+- 不要用 `CONVERT(... USING gbk)` 等临时转码掩盖乱码，应从源头修正文件编码
+
+### 自检清单
+
+1. 编辑器右下角编码为 UTF-8
+2. 脚本含 `SET NAMES utf8mb4;`
+3. 建表语句含 `utf8mb4`
+4. 执行后 `SELECT menu_name FROM sys_menu WHERE ...` 中文显示正常

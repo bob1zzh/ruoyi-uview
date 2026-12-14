@@ -1,0 +1,2739 @@
+/* 布局 */
+li {
+	list-style: none;
+}
+
+.tar {
+	text-align: right;
+}
+
+.dif {
+	display: flex;
+}
+
+/* 弹性盒子,左右布局 */
+.difc {
+	display: flex;
+	justify-content: center;
+}
+
+/* 弹性居中 */
+.difac {
+	display: flex;
+	align-items: center;
+}
+
+/* 弹性垂直居中 */
+.difcac {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* 弹性水平垂直居中 */
+.difb {
+	display: flex;
+	justify-content: space-between;
+}
+
+/* 弹性两端对齐 */
+.difa {
+	display: flex;
+	justify-content: space-around;
+}
+
+/* 弹性两端带间隙对齐 */
+.dife {
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* 弹性末端对齐 */
+.alend {
+	align-items: flex-end;
+}
+
+.difw {
+	flex-wrap: wrap;
+}
+
+/*弹性盒子换行 */
+.alc {
+	align-items: center;
+}
+
+.difcb {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+/* 弹性纵向 - 两端对齐 */
+.difca {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+}
+
+/* 弹性纵向 - 两端带间隙对齐 */
+.difcc {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+/* 弹性纵向 - 垂直居中 */
+.mauto {
+	margin: 0 auto;
+}
+
+.block {
+	display: block;
+}
+
+.bg_eee {
+	background-color: #eee;
+}
+
+/* 文字溢出省略号  一行 二行 三行 */
+.over {
+	overflow: hidden;
+}
+
+.one_overflow {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.two_overflow {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.three_overflow {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.four_overflow {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+}
+
+/* 盒子 */
+.w100 {
+	width: 100%;
+}
+
+._w71 {
+	width: 710rpx;
+}
+
+._w67 {
+	width: 670rpx;
+}
+
+._w65 {
+	width: 650rpx;
+}
+
+._w69 {
+	width: 690rpx;
+}
+
+.h100 {
+	height: 100%;
+}
+
+.box {
+	box-sizing: border-box;
+}
+
+/* 浮动 */
+.fl {
+	float: left;
+}
+
+.fr {
+	float: right;
+}
+
+/*定位*/
+.posr {
+	position: relative
+}
+
+.posf {
+	position: fixed
+}
+
+.posa {
+	position: absolute
+}
+
+/* 文字 */
+.bold {
+	font-weight: bold;
+}
+
+.medium {
+	font-weight: 600;
+}
+
+.tc {
+	text-align: center;
+}
+
+.tl {
+	text-align: left;
+}
+
+.tr {
+	text-align: right;
+}
+
+.right_arrow {
+	width: 8px;
+	height: 8px;
+	border-top: 1px solid #B5B5B5;
+	border-right: 1px solid #B5B5B5;
+	transform: rotate(45deg);
+}
+
+/* 右箭头 */
+.left_arrow {
+	width: 8px;
+	height: 8px;
+	border-top: 1px solid #333333;
+	border-right: 1px solid #101010;
+	transform: rotate(-45deg);
+}
+
+/* 右箭头 */
+.down_arrow {
+	width: 10px;
+	height: 10px;
+	border-top: 1px solid #fff;
+	border-right: 1px solid #fff;
+	transform: rotate(135deg);
+}
+
+/* 下箭头 */
+/*字体大小*/
+.fz20 {
+	font-size: 20rpx;
+}
+
+.fz22 {
+	font-size: 22rpx;
+}
+
+.fz24 {
+	font-size: 24rpx;
+}
+
+.fz26 {
+	font-size: 26rpx;
+}
+
+.fz28 {
+	font-size: 28rpx
+}
+
+.fz32 {
+	font-size: 32rpx
+}
+
+.fz30 {
+	font-size: 30rpx
+}
+
+.fz34 {
+	font-size: 34rpx
+}
+
+.fz36 {
+	font-size: 36rpx
+}
+
+.fz38 {
+	font-size: 38rpx
+}
+
+.fz40 {
+	font-size: 40rpx
+}
+
+.fz44 {
+	font-size: 44rpx;
+}
+
+.fz48 {
+	font-size: 48rpx;
+}
+
+/* 颜色 */
+/*文字颜色*/
+.text_F69401 {
+	color: #F69401;
+}
+
+.text_039F69 {
+	color: #039F69;
+}
+
+.text_FF7100 {
+	color: #FF7100;
+}
+
+.text_52C0A1 {
+	color: #52C0A1;
+}
+
+.text_804100 {
+	color: #804100;
+}
+
+.text_72CE17 {
+	color: #72CE17;
+}
+
+.text_584639 {
+	color: #584639;
+}
+
+.text_FFC234 {
+	color: #FFC234;
+}
+
+.text_DC2424 {
+	color: #DC2424;
+}
+
+.text_76D21A {
+	color: #76D21A;
+}
+
+.text_white {
+	color: #fff
+}
+
+.text_0E6DFD {
+	color: #0E6DFD;
+}
+
+.text_718CF9 {
+	color: #718CF9;
+
+}
+
+.text_EA6213 {
+	color: #EA6213;
+}
+
+.text_ED5413 {
+	color: #ED5413;
+}
+
+.text_BF8A0E {
+	color: #BF8A0E;
+}
+
+.text_E6C2A4 {
+	color: #E6C2A4;
+}
+
+.text_CB0167 {
+	color: #CB0167;
+}
+
+.text_704851 {
+	color: #704851;
+}
+
+.text_74452E {
+	color: #74452E;
+}
+
+.text_FF885B {
+	color: #FF885B;
+}
+
+.text_74CF18 {
+	color: #74CF18;
+}
+
+.text_E12028 {
+	color: #E12028;
+}
+
+.text_black {
+	color: #000
+}
+
+.text_7C5113 {
+	color: #7C5113;
+}
+
+.text_CF2D22 {
+	color: #CF2D22;
+}
+
+.text_171D34 {
+	color: #171D34;
+}
+
+.text_E47C15 {
+	color: #E47C15;
+}
+
+.text_A57F56 {
+	color: #A57F56;
+}
+
+.text_C0986C {
+	color: #C0986C;
+}
+
+.text_red {
+	color: #f00;
+}
+
+.text_00CFD5 {
+	color: #00CFD5;
+}
+
+.text_05C8AE {
+	color: #05C8AE;
+}
+
+.text_0C78EF {
+	color: #0C78EF;
+}
+
+.text_F09D23 {
+	color: #F09D23;
+}
+
+.text_8A4D31 {
+	color: #8A4D31;
+}
+
+.text_ED3050 {
+	color: #ED3050;
+}
+
+.text_222 {
+	color: #222;
+}
+
+.text_F07700 {
+	color: #F07700;
+}
+
+.text_1578FF {
+	color: #1578FF;
+}
+
+.text_333 {
+	color: #333;
+}
+
+.text_555 {
+	color: #555;
+}
+
+.text_F9DCB6 {
+	color: #F9DCB6;
+}
+
+.text_F6D7AE {
+	color: #F6D7AE;
+}
+
+.text_229A41 {
+	color: #229A41;
+}
+
+.text_653711 {
+	color: #653711;
+}
+
+.text_F1672B {
+	color: #F1672B;
+}
+
+.text_666 {
+	color: #666666;
+}
+
+.text_888 {
+	color: #888;
+}
+
+.text_999 {
+	color: #999;
+}
+
+.text_00C6C0 {
+	color: #00C6C0;
+}
+
+.text_ccc {
+	color: #cccccc;
+}
+
+.text_E61818 {
+	color: #E61818;
+}
+
+.text_F38400 {
+	color: #F38400;
+}
+
+.text_F92E1D {
+	color: #F92E1D;
+}
+
+.text_43BF98 {
+	color: #43BF98;
+}
+
+.text_FF8B00 {
+	color: #FF8B00;
+}
+
+.text_E80000 {
+	color: #E80000;
+}
+
+.text_696969 {
+	color: #696969;
+}
+
+.text_4a4a4a {
+	color: #4a4a4a;
+}
+
+.text_F38400 {
+	color: #F38400;
+}
+
+.text_51C6D0 {
+	color: #51C6D0;
+}
+
+.text_2a2a2a {
+	color: #2a2a2a;
+}
+
+.text_09C228 {
+	color: #09C228;
+}
+
+.text_939393 {
+	color: #939393;
+}
+
+.text_3e3e3e {
+	color: #3e3e3e;
+}
+
+.text_EB1402 {
+	color: #EB1402;
+}
+
+.text_7a7a7a {
+	color: #7a7a7a;
+}
+
+.text_FFB62D {
+	color: #FFB62D;
+}
+
+.text_191919 {
+	color: #191919;
+}
+
+.text_F33527 {
+	color: #F33527;
+}
+
+.text_FF1C41 {
+	color: #FF1C41;
+}
+
+.text_06121E {
+	color: #06121E;
+}
+
+.text_262626 {
+	color: #262626;
+}
+
+.text_434343 {
+	color: #434343;
+}
+
+.text_a3a3a3 {
+	color: #a3a3a3;
+}
+
+.text_EB1402 {
+	color: #EB1402;
+}
+
+.text_101010 {
+	color: #101010;
+}
+
+.text_3D444D {
+	color: #3D444D;
+}
+
+.text_789CBA {
+	color: #789CBA;
+}
+
+.text_9a9a9a {
+	color: #9a9a9a;
+}
+
+.text_D93025 {
+	color: #D93025;
+}
+
+.text_848484 {
+	color: #848484;
+}
+
+.text_919191 {
+	color: #919191;
+}
+
+.text-9d9d9d {
+	color: #9d9d9d;
+}
+
+.text-5d5d5d {
+	color: #5d5d5d;
+}
+
+.text_3C3C3C {
+	color: #3C3C3C;
+}
+
+.text_838383 {
+	color: #838383;
+}
+
+.text_F80B0B {
+	color: #F80B0B;
+}
+
+.text-353535 {
+	color: #353535;
+}
+
+.text_212121 {
+	color: #212121;
+}
+
+.text_515151 {
+	color: #515151;
+}
+
+.text_4d4d4d {
+	color: #4d4d4d;
+}
+
+.text_9b9b9b {
+	color: #9b9b9b;
+}
+
+.text_707070 {
+	color: #707070;
+}
+
+.text_A1A1A1 {
+	color: #A1A1A1;
+}
+
+.text_999999 {
+	color: #999999;
+}
+
+.text_1DDEB3 {
+	color: #1DDEB3;
+}
+
+.text_F4E2C6 {
+	color: #F4E2C6;
+}
+
+.text_604516 {
+	color: #604516;
+}
+
+.text_333333 {
+	color: #333333;
+}
+
+.text_FF0000 {
+	color: #FF0000;
+}
+
+.text_FF8401 {
+	color: #FF8401;
+}
+
+.text_10CA90 {
+	color: #10CA90;
+}
+
+.text_BBB {
+	color: #BBBBBB;
+}
+
+.text_26CA7D {
+	color: #26CA7D;
+}
+
+.text_2278FB {
+	color: #2278FB;
+}
+
+.text_5A5A5A {
+	color: #5A5A5A;
+}
+
+.text_FF6F00 {
+	color: #FF6F00;
+}
+
+.text_006FFF {
+	color: #006FFF;
+}
+
+.text_FFCF31 {
+	color: #FFCF31;
+}
+
+.text_F0DCB9 {
+	color: #F0DCB9;
+}
+
+.text_00C749 {
+	color: #00C749;
+}
+
+.text_00B118 {
+	color: #00B118;
+}
+
+.text_CFAC6B {
+	color: #CFAC6B;
+}
+
+.text_0080FF {
+	color: #0080FF;
+}
+
+.text_0F77DD {
+	color: #0F77DD;
+}
+
+.text_FF4D00 {
+	color: #FF4D00;
+}
+
+.text_057CFE {
+	color: #057CFE;
+}
+
+.text_100046 {
+	color: #100046;
+}
+
+.text_5A72FD {
+	color: #5A72FD;
+}
+
+.text_EC9C00 {
+	color: #EC9C00;
+}
+
+.text_08CF2E {
+	color: #08CF2E;
+}
+
+.text_E61818 {
+	color: #E61818;
+}
+
+.text_0DD156 {
+	color: #0DD156
+}
+
+.text_808080 {
+	color: #808080
+}
+
+
+.text_0F72B1 {
+	color: #0F72B1;
+}
+
+.text_FF0909 {
+	color: #FF0909;
+}
+
+.text_FF495A {
+	color: #FF495A;
+}
+
+.text_FF7214 {
+	color: #FF7214;
+}
+
+.text_A0A0A0 {
+	color: #A0A0A0;
+}
+
+.text_FB3C32 {
+	color: #FB3C32;
+}
+
+.text_E50B00 {
+	color: #E50B00;
+}
+
+.text_D4352D {
+	color: #D4352D;
+}
+
+.text_FF5E00 {
+	color: #FF5E00;
+}
+
+.text_A6A6A6 {
+	color: #A6A6A6;
+}
+
+.text_23262F {
+	color: #23262F;
+}
+
+.text_cacaca {
+	color: #cacaca;
+}
+
+.text_FF4C43 {
+	color: #FF4C43;
+}
+
+.text_0F43F9 {
+	color: #0F43F9;
+}
+
+.text_0087FF {
+	color: #0087FF;
+}
+
+.text_161F6D {
+	color: #161F6D;
+}
+
+.text_00B599 {
+	color: #00B599;
+}
+
+.text_2F6661 {
+	color: #2F6661;
+}
+
+.text_2C4E8A {
+	color: #2C4E8A;
+}
+
+.text_FF1616 {
+	color: #FF1616;
+}
+
+.text_00C800 {
+	color: #00C800;
+}
+
+.text_FFF8D4 {
+	color: #FFF8D4;
+}
+
+.text_E22020 {
+	color: #E22020;
+}
+
+.text_FF5431 {
+	color: #FF5431;
+}
+
+.text_E45252 {
+	color: #E45252;
+}
+
+.text_EF322A {
+	color: #EF322A;
+}
+
+.text_0450FC {
+	color: #0450FC;
+}
+
+.text_5A86F0 {
+	color: #5A86F0;
+}
+
+.text_FF8B17 {
+	color: #FF8B17;
+}
+
+.text_FF1010 {
+	color: #FF1010;
+}
+
+.text_295022 {
+	color: #295022;
+}
+
+.text_E40C0C {
+	color: #E40C0C;
+}
+
+.text_FF5C15 {
+	color: #FF5C15;
+}
+
+.text_E51414 {
+	color: #E51414;
+}
+
+.text_F3763D {
+	color: #F3763D;
+}
+
+.text_FC0909 {
+	color: #FC0909;
+}
+
+.text_3188FF {
+	color: #3188FF;
+}
+
+.text_FC5557 {
+	color: #FC5557;
+}
+
+.text_B7BED8 {
+	color: #B7BED8;
+}
+
+.text_BF8E5C {
+	color: #BF8E5C;
+}
+
+.text_232815 {
+	color: #231815;
+}
+
+.text_FF9934 {
+	color: #FF9934;
+}
+
+.text_A3672B {
+	color: #A3672B;
+}
+
+.text_AD7E4D {
+	color: #AD7E4D;
+}
+
+.text_009A61 {
+	color: #009A61;
+}
+
+.text_7A57BE {
+	color: #7A57BE;
+}
+
+.text_060606 {
+	color: #060606;
+}
+
+.text_DF2020 {
+	color: #DF2020;
+}
+
+.text_009F85 {
+	color: #009F85;
+}
+
+.text_E25447 {
+	color: #E25447;
+}
+
+.text_9C2E24 {
+	color: #9C2E24;
+}
+
+.text_B0B3BF {
+	color: #B0B3BF;
+}
+
+.text_4B8BF8 {
+	color: #4B8BF8;
+}
+
+.text_30EAFF {
+	color: #30EAFF;
+}
+
+.text_5E94E3 {
+	color: #5E94E3;
+}
+
+.text_BB3E33 {
+	color: #BB3E33;
+}
+
+.text_005A50 {
+	color: #005A50;
+}
+
+.text_B2B2B2 {
+	color: #b2b2b2;
+}
+
+.text_FF0023 {
+	color: #FF0023;
+}
+
+.text_E87300 {
+	color: #E87300;
+}
+
+.text_9B7859 {
+	color: #9B7859;
+}
+
+.text_EC771A {
+	color: #EC771A;
+}
+
+.text_4897FF {
+	color: #4897FF;
+}
+
+.text_EC7357 {
+	color: #EC7357;
+}
+
+.text_7A5248 {
+	color: #7A5248;
+}
+
+.text_75460D {
+	color: #75460D;
+}
+
+.text_EBBE72 {
+	color: #EBBE72;
+}
+
+.text_9A9C9E {
+	color: #9A9C9E;
+}
+
+.text_0CAF2D {
+	color: #0CAF2D;
+}
+
+.text_A651ED {
+	color: #A651ED;
+}
+
+.text_BD3124 {
+	color: #BD3124;
+}
+
+.text_1684FC {
+	color: #1684FC;
+}
+
+.text_E26D10 {
+	color: #E26D10;
+}
+
+.text_E5550E {
+	color: #E5550E;
+}
+
+.text_E32D2D {
+	color: #E32D2D;
+}
+
+.text_CECECE {
+	color: #CECECE;
+}
+
+.text_DF2323 {
+	color: #DF2323;
+}
+
+.text_00BD83 {
+	color: #00BD83;
+}
+
+.text_E85E56 {
+	color: #E85E56;
+}
+
+.text_66C20D {
+	color: #66C20D;
+}
+
+.text_8E8E8E {
+	color: #8E8E8E;
+}
+
+.text_788698 {
+	color: #8E8E8E;
+}
+
+.text_F87E1C {
+	color: #F87E1C;
+}
+
+.text_3A6AFC {
+	color: #3A6AFC;
+}
+
+.text_430F07 {
+	color: #430F07;
+}
+
+.text_EEA84A {
+	color: #EEA84A;
+}
+
+.text_D50210 {
+	color: #D50210;
+}
+
+.text_91580D {
+	color: #91580D;
+}
+
+.text_27A138 {
+	color: #27A138;
+}
+
+.text_0FB803 {
+	color: #0FB803;
+}
+
+.text_203F76 {
+	color: #203F76;
+}
+
+.text_E9577C {
+	color: #E9577C;
+}
+
+.text_17288F {
+	color: #17288F;
+}
+
+.text_9473CC {
+	color: #9473CC;
+}
+
+.text_FF4E63 {
+	color: #FF4E63;
+}
+
+.text_FFEDB1 {
+	color: #FFEDB1;
+}
+
+.text_1C1C1C {
+	color: #1C1C1C;
+}
+
+.text_FF6702 {
+	color: #FF6702;
+}
+
+.text_9DA6B9 {
+	color: #9DA6B9;
+}
+
+.text_2199B8 {
+	color: #2199B8;
+}
+
+.text_9AA2B5 {
+	color: #9AA2B5;
+}
+
+.text_FB9A67 {
+	color: #FB9A67;
+}
+
+.text_196FFD {
+	color: #196FFD;
+}
+
+.text_F5D298 {
+	color: #F5D298;
+}
+
+.text_B16D09 {
+	color: #B16D09;
+}
+
+.text_FEEBDE {
+	color: #FEEBDE;
+}
+
+.text_C0C0C0 {
+	color: #C0C0C0;
+}
+
+.text_0CBF00 {
+	color: #0CBF00;
+}
+
+.text_0074FD {
+	color: #0074FD;
+}
+
+.text_FFB300 {
+	color: #FFB300;
+}
+
+.text_7700FF {
+	color: #7700FF;
+}
+
+.text_E90909 {
+	color: #E90909;
+}
+
+.text_01A567 {
+	color: #01A567;
+}
+
+.text_E40505 {
+	color: #E40505;
+}
+
+.text_484B70 {
+	color: #484B70;
+}
+
+.text_F87125 {
+	color: #F87125;
+}
+
+.text_745100 {
+	color: #745100;
+}
+
+.text_FE2626 {
+	color: #FE2626;
+}
+
+.text_3476FF {
+	color: #3476FF;
+}
+
+.text_D68600 {
+	color: #D68600;
+}
+
+.text_884800 {
+	color: #884800;
+}
+
+.text_9D8E81 {
+	color: #9D8E81;
+}
+
+.text_EF2828 {
+	color: #EF2828;
+}
+
+.text_C60000 {
+	color: #C60000;
+}
+
+.text_FF3636 {
+	color: #FF3636;
+}
+
+.text_F52C2C {
+	color: #F52C2C;
+}
+
+.text_009705 {
+	color: #009705;
+}
+
+.text_640097 {
+	color: #640097;
+}
+
+.text_013646 {
+	color: #013646;
+}
+
+.text_D7AC65 {
+	color: #D7AC65;
+}
+
+.text_5982D3 {
+	color: #5982D3;
+}
+
+.text_596569 {
+	color: #596569;
+}
+
+.text_BE7210 {
+	color: #BE7210;
+}
+
+.text_B9B9B9 {
+	color: #B9B9B9;
+}
+
+.text_7D59D3 {
+	color: #7D59D3;
+}
+
+.text_5425C3 {
+	color: #7D59D3;
+}
+
+.text_F7F8FA {
+	color: #F7F8FA;
+}
+
+.text_0296FA {
+	color: #0296FA;
+}
+
+.text_983D00 {
+	color: #983D00;
+}
+
+.text_F38A00 {
+	color: #F38A00;
+}
+
+.text_005FA0 {
+	color: #005FA0;
+}
+
+.text_F93636 {
+	color: #F93636;
+}
+
+.text_EA0000 {
+	color: #EA0000;
+}
+
+.text_557CFF {
+	color: #557CFF;
+}
+
+.text_EC0808 {
+	color: #EC0808;
+}
+
+.text_FE6601 {
+	color: #FE6601;
+}
+
+.text_979FB0 {
+	color: #979FB0;
+}
+
+.text_3044FB {
+	color: #3044FB;
+}
+
+.text_2D2D2D {
+	color: #2D2D2D;
+}
+
+.text_FF4C1A {
+	color: #FF4C1A;
+}
+
+.text_FF5252 {
+	color: #FF5252;
+}
+
+.text_FF002A {
+	color: #FF002A;
+}
+
+.text_924F03 {
+	color: #924f03;
+}
+
+.text_F29304 {
+	color: #F29304;
+}
+
+.text_965500 {
+	color: #965500;
+}
+
+.text_00DD8D {
+	color: #00DD8D;
+}
+
+.text_F8222A {
+	color: #F8222A;
+}
+
+.text_00A066 {
+	color: #00A066;
+}
+
+.text_FE7D45 {
+	color: #FE7D45;
+}
+
+.text_EB0000 {
+	color: #EB0000;
+}
+
+.text_32A240 {
+	color: #32A240;
+}
+
+.text_008CFA {
+	color: #008CFA;
+}
+
+.text_FA3D3D {
+	color: #FA3D3D;
+}
+
+.text_03803E {
+	color: #0383E8;
+}
+
+.text_565A6B {
+	color: #565A6B;
+}
+
+.text_007CDD {
+	color: #007CDD;
+}
+
+.text_0681E1 {
+	color: #0681E1;
+}
+
+.text_E02E24 {
+	color: #E02E24;
+}
+
+.text_EB2814 {
+	color: #EB2814;
+}
+
+.text_FF210C {
+	color: #FF210C;
+}
+
+.text_FE9A0C {
+	color: #FE9A0C;
+}
+
+.text_0165B8 {
+	color: #0165B8;
+}
+
+.text_1947BA {
+	color: #1947BA;
+}
+
+.text_895308 {
+	color: #895308;
+}
+
+.text_FAE1A7 {
+	color: #FAE1A7;
+}
+
+.text_EA1414 {
+	color: #EA1414;
+}
+
+.text_E60000 {
+	color: #E60000;
+}
+.text_844C00{
+	color: #844C00;
+}
+.text_573F2A{
+	color: #573F2A;
+}
+.text_495F81{
+	color: #495F81;
+}
+.text_546098{
+	color: #546098;
+}
+.text_953F3F{
+	color: #953F3F;
+}
+.text_0E3159{
+	color: #0E3159;
+}
+.text_FF2727{
+	color: #FF2727;
+}
+.text_303030{
+	color: #303030;
+}
+.text_9588FC{
+	color: #9588FC;
+}
+.text_5B5E63{
+	color: #5B5E63;
+}
+.text_516B0A{
+	color:  #516B0A;
+}
+.text_753806{
+	color: #753806;
+}
+.text_02534A{
+	color: #02534A;
+}
+.text_CDCDCD{
+	color: #CDCDCD;
+}
+.text_552A0A{
+	color: #552A0A;
+}
+.text_8C8C96{
+	color: #8C8C96;
+}
+.text_F8DEB9{
+	color: #F8DEB9;
+}
+.text_827660{
+	color: #827660;
+}
+.text_1200A1{
+	color: #1200A1;
+}
+.text_4878FF{
+	color: #4878FF;
+}
+.text_E98400{
+	color: #E98400;
+}
+.text_7E4800{
+	color: #7E4800;
+}
+.text_803906{
+	color: #803906;
+}
+.text_00A014{
+	color: #00A014;
+}
+.tr {
+	text-align: right;
+}
+
+.tc {
+	text-align: center;
+}
+
+/* 背景颜色 */
+.bg_00A014{
+	background-color: #00A014;
+}
+.bg_00C421{
+	background-color: #00C421;
+}
+.bg_1FBE07{
+	background-color: #1FBE07;
+}
+.bg_E8F1FE{
+	background-color: #E8F1FE;
+}
+.bg_F2F4F7{
+	background-color: #F2F4F7;
+}
+.bg_E98400{
+	background-color: #E98400;
+}
+.bg_F5F7F6{
+	background-color: #F5F7F6;
+}
+.bg_F1F1F1{
+	background-color: #F1F1F1;
+}
+.bg_FFF7EF{
+	background-color: #FFF7EF;
+}
+.bg_2DC200{
+	background-color: #2DC200;
+}
+.bg_4878FF{
+	background-color: #4878FF;
+}
+.bg_F3F1FF{
+	background-color: #F3F1FF;
+}
+.bg_E2DFFF{
+	background-color: #E2DFFF;
+}
+.bg_F7DDDC{
+	background-color: #F7DDDC;
+}
+.bg_9588FC{
+	background-color: #9588FC;
+}
+.bg_FE8D9A{
+	background-color: #FE8D9A;
+}
+.bg_666{
+	background-color: #666666;
+}
+.bg_E4E7F2{
+	background-color: #E4E7F2;
+}
+.bg_FF4545{
+	background-color: #FF4545;
+}
+.bg_E1E5EF{
+	background-color: #E1E5EF;
+}
+.bg_0E3159{
+	background-color: #0E3159;
+}
+.bg_EAEEF9{
+	background-color: #EAEEF9;
+}
+.bg_E8EFFC{
+	background-color: #E8EFFC;
+}
+.bg_953F3F{
+	background-color: #953F3F;
+}
+.bg_828FCD{
+	background-color: #828FCD;
+}
+.bg_B58D70{
+	background-color: #B58D70;
+}
+.bg_7E9AC3{
+	background-color: #7E9AC3;
+}
+.bg_FFFDF6{
+	background-color: #FFFDF6;
+}
+.bg_FAC7C7{
+	background-color: #FAC7C7;
+}
+.bg_FA3968{
+	background-color: #FA3968;
+}
+.bg_AC3FFA{
+	background-color: #AC3FFA;
+}
+.bg_FFE9E9{
+	background-color: #FFE9E9;
+}
+.bg_E60000 {
+	background-color: #E60000;
+}
+
+.bg_3A89FF {
+	background-color: #3A89FF;
+}
+
+.bg_FF8800 {
+	background-color: #FF8800;
+}
+
+.bg_1947BA {
+	background-color: #1947BA;
+}
+
+.bg_FE9A0C {
+	background-color: #FE9A0C;
+}
+
+.bg_EB2814 {
+	background-color: #EB2814;
+}
+
+.bg_EDEDED {
+	background-color: #EDEDED;
+}
+
+.bg_FF812E {
+	background-color: #FF812E;
+}
+
+.bg_E02E24 {
+	background-color: #E02E24;
+}
+
+.bg_F3F5F7 {
+	background-color: #F3F5F7;
+}
+
+.bg_F2F2F2 {
+	background-color: #F2F2F2;
+}
+
+.bg_C39D71 {
+	background-color: #C39D71;
+}
+
+.bg_F2F3F5 {
+	background-color: #F2F3F5;
+}
+
+.bg_008CFA {
+	background-color: #008CFA;
+}
+
+.bg_E5FCF3 {
+	background-color: #E5FCF3;
+}
+
+.bg_F9E7E5 {
+	background-color: #F9E7E5;
+}
+
+.bg_B7BED8 {
+	background-color: #B7BED8;
+}
+
+.bg_00DD8D {
+	background-color: #00DD8D;
+}
+
+.bg_F0C800 {
+	background-color: #F0C800;
+}
+
+.bg_E6B61A {
+	background: #e6b61a;
+}
+
+.bg_E6431A {
+	background: #e6431a;
+}
+
+.bg_FF002A {
+	background-color: #FF002A;
+}
+
+.bg_FFF8EA {
+	background-color: #FFF8EA;
+}
+
+.bg_F0F6FF {
+	background-color: #F0F6FF;
+}
+
+.bg_FF4C1A {
+	background-color: #FF4C1A;
+}
+
+.bg_FFEEE1 {
+	background-color: #FFEEE1;
+}
+
+.bg_FFFAF9 {
+	background-color: #FFFAF9;
+}
+
+.bg_F8F9FC {
+	background-color: #F8F9FC;
+}
+
+.bg_4897FF {
+	background-color: #4897FF;
+}
+
+.bg_FF8E20 {
+	background-color: #FF8E20;
+}
+
+.bg_557CFF {
+	background-color: #557CFF;
+}
+
+.bg_EEF8FF {
+	background-color: #EEF8FF;
+}
+
+.bg_FFF3E9 {
+	background-color: #FFF3E9;
+}
+
+.bg_0296FA {
+	background-color: #0296FA;
+}
+
+.bg_0A0B0D {
+	background-color: #0A0B0D;
+}
+
+.bg_F6D7AE {
+	background-color: #F6D7AE;
+}
+
+.bg_7D59D3 {
+	background-color: #7D59D3;
+}
+
+.bg_596569 {
+	background-color: #596569;
+}
+
+.bg_D9F1E5 {
+	background-color: #D9F1E5;
+}
+
+.bg_DD0707 {
+	background-color: #DD0707;
+}
+
+.bg_013646 {
+	background-color: #013646;
+}
+
+.bg_F2F2F4 {
+	background-color: #F2F2F4;
+}
+
+.bg_FCBE1F {
+	background-color: #FCBE1F;
+}
+
+.bg_00DF43 {
+	background-color: #00DF43;
+}
+
+.bg_FF5362 {
+	background-color: #FF5362;
+}
+
+.bg_E5F4FF {
+	background-color: #E5F4FF;
+}
+
+.bg_EFE5F4 {
+	background-color: #EFE5F4;
+}
+
+.bg_E5F4E5 {
+	background-color: #E5F4E5;
+}
+
+.bg_FFF5EA {
+	background-color: #FFF5EA;
+}
+
+.bg_17288F {
+	background-color: #17288F;
+}
+
+.bg_2878FF {
+	background-color: #2878FF;
+}
+
+.bg_333 {
+	background-color: #333333;
+}
+
+.bg_00C62E {
+	background-color: #00C62E;
+}
+
+.bg_FDFDFD {
+	background-color: #FDFDFD;
+}
+
+.bg_3476FF {
+	background-color: #3476FF;
+}
+
+.bg_0BC584 {
+	background-color: #0BC584;
+}
+
+.bg_FFE4CF {
+	background-color: #FFE4CF;
+}
+
+.bg_0DD156 {
+	background-color: #0DD156;
+}
+
+.bg_74452E {
+	background-color: #74452E;
+}
+
+.bg_196FFD {
+	background-color: #196FFD;
+}
+
+.bg_FEF3E0 {
+	background-color: #FEF3E0;
+}
+
+.bg_FDEADF {
+	background-color: #FDEADF;
+}
+
+.bg_1C1C1C {
+	background-color: #1C1C1C;
+}
+
+.bg_FEEDE2 {
+	background-color: #FEEDE2;
+}
+
+.bg_EBF0FF {
+	background-color: #EBF0FF;
+}
+
+.bg_F0F0F0 {
+	background-color: #F0F0F0;
+}
+
+.bg_FDFAF1 {
+	background-color: #FDFAF1;
+}
+
+.bg_FF7100 {
+	background-color: #FF7100;
+}
+
+.bg_F0F4F6 {
+	background-color: #F0F4F6;
+}
+
+.bg_E12028 {
+	background-color: #E12028;
+}
+
+.bg_EEEDEF {
+	background-color: #EEEDEF;
+}
+
+.bg_718CF9 {
+	background-color: #718CF9;
+}
+
+.bg_0E6DFD {
+	background-color: #0E6DFD;
+}
+
+.bg_FF0000 {
+	background-color: #FF0000;
+}
+
+.bg_E1EDFF {
+	background-color: #E1EDFF;
+}
+
+.bg_DDEEFF {
+	background-color: #DDEEFF;
+}
+
+.bg_F9F9F9 {
+	background-color: #F9F9F9;
+}
+
+.bg_26467F {
+	background-color: #26467F;
+}
+
+.bg_B1B1B1 {
+	background-color: #B1B1B1;
+}
+
+.bg_FF6702 {
+	background-color: #FF6702;
+}
+
+.bg_A4A4A4 {
+	background-color: #A4A4A4;
+}
+
+.bg_2C4E8A {
+	background-color: #2C4E8A;
+}
+
+.bg_DC2424 {
+	background-color: #DC2424;
+}
+
+.bg_0074FD {
+	background-color: #0074FD;
+}
+
+.bg_F0F3FF {
+	background-color: #F0F3FF;
+}
+
+.bg_D7E8FF {
+	background-color: #D7E8FF;
+}
+
+.bg_CB0167 {
+	background-color: #CB0167;
+}
+
+.bg_EEA84A {
+	background-color: #EEA84A;
+}
+
+.bg_C6DFFF {
+	background-color: #C6DFFF;
+}
+
+.bg_205DFF {
+	background-color: #205DFF;
+}
+
+.bg_488AFF {
+	background-color: #488AFF;
+}
+
+.bg_FF9934 {
+	background-color: #FF9934;
+}
+
+.bg_FA8079 {
+	background-color: #FA8079;
+}
+
+.bg_0C78EF {
+	background-color: #0C78EF;
+}
+
+.bg_4CBEFE {
+	background-color: #4CBEFE;
+}
+
+.bg_84FFE2 {
+	background-color: #84FFE2;
+}
+
+.bg_2EECAD {
+	background-color: #2EECAD;
+}
+
+.bg_005A50 {
+	background-color: #005A50;
+}
+
+.bg_F7F7F7 {
+	background-color: #F7F7F7;
+}
+
+.bg_FFFBE5 {
+	background-color: #FFFBE5;
+}
+
+.bg_D9E9FF {
+	background-color: #D9E9FF;
+}
+
+.bg_EBD2AB {
+	background-color: #EBD2AB;
+}
+
+.bg_FF565A {
+	background-color: #FF565A;
+}
+
+.bg_D2E7FF {
+	background-color: #D2E7FF;
+}
+
+.bg_E8F2FF {
+	background-color: #E8F2FF;
+}
+
+.bg_E4EBFF {
+	background-color: #E4EBFF;
+}
+
+.bg_FF3D57 {
+	background-color: #FF3D57;
+}
+
+.bg_F3F3F3 {
+	background-color: #F3F3F3;
+}
+
+.bg_FCFCFC {
+	background-color: #FCFCFC;
+}
+
+.bg_2998A1 {
+	background-color: #2998A1;
+}
+
+.bg_9473CC {
+	background-color: #9473CC;
+}
+
+.bg_B29CDC {
+	background-color: #B29CDC;
+}
+
+.bg_FAFAFA {
+	background-color: #fafafa;
+}
+
+.bg_EFF4FA {
+	background-color: #EFF4FA;
+}
+
+.bg_51C6D0 {
+	background-color: #51C6D0;
+}
+
+.bg_393434 {
+	background-color: #393434;
+}
+
+.bg_F1F4F7 {
+	background-color: #F1F4F7;
+}
+
+.bg_EA6213 {
+	background-color: #EA6213;
+}
+
+.bg_white {
+	background-color: #FFF;
+}
+
+.bg_EAF4FF {
+	background-color: #EAF4FF;
+}
+
+.bg_black {
+	background-color: #000;
+}
+
+.bg_FBF5E0 {
+	background-color: #FBF5E0;
+}
+
+.bg_E6EAEF {
+	background-color: #E6EAEF;
+}
+
+.bg_F87E1C {
+	background-color: #F87E1C;
+}
+
+.bg_C99B6C {
+	background-color: #C99B6C;
+}
+
+.bg_F7F8FA {
+	background-color: #F7F8FA;
+}
+
+.bg_E9577C {
+	background-color: #E9577C;
+}
+
+.bg_FF5555 {
+	background-color: #FF5555;
+}
+
+.bg_F6E6EE {
+	background-color: #F6E6EE;
+}
+
+.bg_F5F5F5 {
+	background-color: #F5F5F5;
+}
+
+.bg_E85E56 {
+	background-color: #E85E56;
+}
+
+.bg_F03E23 {
+	background-color: #F03E23;
+}
+
+.bg_808080 {
+	background-color: #808080;
+}
+
+.bg_cbcbcb {
+	background-color: #cbcbcb;
+}
+
+.bg_F2CE81 {
+	background-color: #F2CE81;
+}
+
+.bg_F7F6FA {
+	background-color: #F7F6FA;
+}
+
+.bg_F8F8F8 {
+	background-color: #F8F8F8;
+}
+
+.bg_FFB300 {
+	background-color: #FFB300;
+}
+
+.bg_FF6F00 {
+	background-color: #FF6F00;
+}
+
+.bg_0080FF {
+	background-color: #0080FF;
+}
+
+.bg_26CA7D {
+	background-color: #26CA7D;
+}
+
+.bg_0F72B1 {
+	background-color: #0F72B1;
+}
+
+.bg_ccc {
+	background-color: #cccccc;
+}
+
+.bg_C8C6C4 {
+	background-color: #C8C6C4;
+}
+
+.bg_358244 {
+	background-color: #358244;
+}
+
+.bg_E7E7E7 {
+	background-color: #E7E7E7;
+}
+
+.bg_F6F6F6 {
+	background-color: #F6F6F6;
+}
+
+.bg_C9E2FF {
+	background-color: #C9E2FF;
+}
+
+.bg_F4F9FF {
+	background-color: #F4F9FF;
+}
+
+.bg_E7F0FF {
+	background-color: #E7F0FF;
+}
+
+.bg_F5FAFF {
+	background-color: #F5FAFF;
+}
+
+.bg_1684FC {
+	background-color: #1684FC
+}
+
+.bg_FFC234 {
+	background-color: #FFC234;
+}
+
+.bg_FEF5E8 {
+	background-color: #FEF5E8;
+}
+
+.bg_FB9A67 {
+	background-color: #FB9A67;
+}
+
+.bg_F09D23 {
+	background-color: #F09D23;
+}
+
+.bg_EC771A {
+	background-color: #EC771A;
+}
+
+.bg_E7ECFE {
+	background-color: #E7ECFE;
+}
+
+.bg_707070 {
+	background-color: #707070;
+}
+
+.bg_F4F4F4 {
+	background-color: #F4F4F4;
+}
+
+.bg_DF2323 {
+	background-color: #DF2323;
+}
+
+.bg_3A6AFC {
+	background-color: #3A6AFC;
+}
+
+.bg_00BD83 {
+	background-color: #00BD83;
+}
+
+.bg_30EAFF {
+	background-color: #30EAFF;
+}
+
+.bg_FFF4D9 {
+	background-color: #FFF4D9;
+}
+
+.bg_3A588F {
+	background-color: #3A588F;
+}
+
+/*边距*/
+.mt4 {
+	margin-top: 4rpx;
+}
+
+.mt6 {
+	margin-top: 6rpx;
+}
+
+.mt8 {
+	margin-top: 8rpx;
+}
+
+.mt10 {
+	margin-top: 10rpx
+}
+
+.mt20 {
+	margin-top: 20rpx
+}
+
+.mt30 {
+	margin-top: 30rpx
+}
+
+.mt16 {
+	margin-top: 16rpx;
+}
+
+.mt24 {
+	margin-top: 24rpx;
+}
+
+.mt40 {
+	margin-top: 40rpx
+}
+
+.mt60 {
+	margin-top: 60rpx
+}
+
+.mt70 {
+	margin-top: 70rpx
+}
+
+.mt12 {
+	margin-top: 12rpx
+}
+
+.mt14 {
+	margin-top: 14rpx;
+}
+
+.mb8 {
+	margin-bottom: 8;
+}
+
+.mb10 {
+	margin-bottom: 10rpx;
+}
+
+.mb20 {
+	margin-bottom: 20rpx;
+}
+
+.mb30 {
+	margin-bottom: 30rpx;
+}
+
+.mb40 {
+	margin-bottom: 40rpx;
+}
+
+.mb50 {
+	margin-bottom: 40rpx;
+}
+
+
+.mb60 {
+	margin-bottom: 60rpx;
+}
+
+.mb16 {
+	margin-bottom: 16rpx;
+}
+
+.mt100 {
+	margin-top: 100rpx;
+}
+
+.mr8 {
+	margin-right: 8rpx;
+}
+
+.mr16 {
+	margin-right: 16rpx;
+}
+
+.mr10 {
+	margin-right: 10rpx;
+}
+
+.ml10 {
+	margin-left: 10rpx;
+}
+
+.mr12 {
+	margin-right: 12rpx;
+}
+
+.mr20 {
+	margin-right: 20rpx;
+}
+
+.mr30 {
+	margin-right: 30rpx;
+}
+
+.mr40 {
+	margin-right: 40rpx;
+}
+
+.ml8 {
+	margin-left: 8rpx;
+}
+
+.ml16 {
+	margin-left: 16rpx;
+}
+
+.ml60 {
+	margin-left: 60rpx;
+}
+
+.ml20 {
+	margin-left: 20rpx;
+}
+
+.ml30 {
+	margin-left: 30rpx;
+}
+
+.ml12 {
+	margin-left: 12rpx;
+}
+
+.ml40 {
+	margin-left: 40rpx;
+}
+
+.pt10 {
+	padding-top: 10rpx
+}
+
+.pt20 {
+	padding-top: 20rpx
+}
+
+.pt30 {
+	padding-top: 30rpx
+}
+
+.pt40 {
+	padding-top: 40rpx;
+}
+
+.pb30 {
+	padding-bottom: 30rpx;
+}
+
+.pt10 {
+	padding-top: 10rpx;
+}
+
+.pb20 {
+	padding-bottom: 20rpx
+}
+
+.pb40 {
+	padding-bottom: 40rpx
+}
+
+.pl10 {
+	padding-left: 10rpx;
+}
+
+.pr10 {
+	padding-right: 10rpx;
+}
+
+.pl20 {
+	padding-left: 20rpx;
+}
+
+.pl30 {
+	padding-left: 30rpx;
+}
+
+.pl40 {
+	padding-left: 40rpx;
+}
+
+.pr10 {
+	padding-right: 20rpx;
+}
+
+.pr20 {
+	padding-right: 20rpx;
+}
+
+.pr30 {
+	padding-right: 30rpx;
+}
+
+.pr40 {
+	padding-right: 40rpx;
+}
+
+.p40 {
+	padding: 40rpx;
+}
+
+.p30 {
+	padding: 30rpx;
+}
+
+.p20 {
+	padding: 20rpx;
+}
+
+.p10 {
+	padding: 10rpx;
+}
+
+.pwarp {
+	padding: 24rpx 30rpx;
+	box-sizing: border-box;
+}
+
+/* 阴影 */
+.shadow6 {
+	box-shadow: 0rpx 6rpx 16rpx 2rpx rgba(0, 0, 0, 0.06);
+}
+
+.shadow12 {
+	box-shadow: 0rpx 6rpx 12rpx 2rpx rgba(0, 0, 0, 0.02);
+}
+
+.shadow_inset {
+	box-shadow: inset 0rpx 0rpx 12rpx 2rpx rgba(255, 255, 255, 0.74);
+}
+
+.shadow_total {
+	box-shadow: 0px 0px 6rpx 2rpx rgba(136, 136, 136, 0.24);
+	border-radius: 6rpx;
+}
+
+.shadow_bottom {
+	box-shadow: 2px 2px 6rpx 2rpx rgba(136, 136, 136, 0.24);
+	border-radius: 6rpx;
+}
+
+/*圆角*/
+.bra4 {
+	border-radius: 4rpx;
+}
+
+.bra6 {
+	border-radius: 6rpx;
+}
+
+.bra8 {
+	border-radius: 8rpx;
+}
+
+.bra10 {
+	border-radius: 10rpx
+}
+
+.bra12 {
+	border-radius: 12rpx
+}
+
+.bra16 {
+	border-radius: 16rpx
+}
+
+.bra30 {
+	border-radius: 30rpx;
+}
+.bra36{
+	border-radius: 36rpx;
+}
+.bra20 {
+	border-radius: 20rpx
+}
+
+.bra24 {
+	border-radius: 24rpx
+}
+
+.bra40 {
+	border-radius: 40rpx;
+}
+
+.bra50 {
+	border-radius: 50rpx;
+}
+
+.bra {
+	border-radius: 50%
+}
+
+/*边框*/
+.bd_b_BBB {
+	border-bottom: 1rpx solid #BBBBBB
+}
+
+.bd_BBB {
+	border: 1rpx solid #BBBBBB;
+}
+
+.btn {
+	background: linear-gradient( 180deg, #4897FF 0%, #4878FF 100%);
+}
+
+.pbs {
+	padding-bottom: calc(5rpx + env(safe-area-inset-bottom));
+}
+
+.tabbar_bottom {
+	padding-bottom: calc(50px + env(safe-area-inset-bottom));
+}
+
+image {
+	height: auto;
+}
+
+.posz {
+	left: 0;
+	top: 0;
+	z-index: 10;
+}
+
+.bottom {
+	right: 0;
+	bottom: 0;
+	z-index: 10;
+}
+
+/deep/::-webkit-scrollbar {
+	/* 隐藏滚动条 */
+	display: none;
+	width: 0;
+	height: 0;
+	color: transparent;
+	background: transparent;
+}
+
+.dib {
+	display: inline-block;
+}
+
+.wn {
+	white-space: nowrap;
+}
+
+button::after {
+	border: none;
+	background-color: transparent;
+}
+
+button {
+	background-color: transparent;
+	padding-left: 0;
+	padding-right: 0;
+	margin-left: 0;
+	margin-right: 0;
+	line-height: inherit;
+	border-radius: 0;
+}
+
+.tdline {
+	text-decoration: line-through;
+}
+
+input {
+	box-sizing: border-box;
+}
+
+textarea {
+	box-sizing: border-box;
+}
+
+.wba {
+	word-break: break-all;
+	/* 允许在任意字符间断行 */
+}

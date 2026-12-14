@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppUserMapper">
+
+    <resultMap type="com.ruoyi.app.domain.AppUser" id="AppUserResult">
+        <result property="id" column="id" />
+        <result property="phone" column="phone" />
+        <result property="nickname" column="nickname" />
+        <result property="avatar" column="avatar" />
+        <result property="parentId" column="parent_id" />
+        <result property="bindTime" column="bind_time" />
+        <result property="pidQrcode" column="pid_qrcode" />
+        <result property="inviteCode" column="invite_code" />
+        <result property="createdAt" column="create_time" />
+    </resultMap>
+
+    <sql id="selectAppUserVo">
+        select id, phone, nickname, avatar, parent_id, bind_time, pid_qrcode, invite_code, create_time
+        from app_user
+    </sql>
+
+    <select id="selectAppUserList" parameterType="com.ruoyi.app.domain.AppUser" resultMap="AppUserResult">
+        <include refid="selectAppUserVo"/>
+        <where>
+            <if test="phone != null and phone != ''"> and phone = #{phone}</if>
+            <if test="nickname != null and nickname != ''"> and nickname like concat('%', #{nickname}, '%')</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectAppUserById" parameterType="Long" resultMap="AppUserResult">
+        <include refid="selectAppUserVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectAppUserByPhone" parameterType="String" resultMap="AppUserResult">
+        <include refid="selectAppUserVo"/>
+        where phone = #{phone}
+    </select>
+
+    <select id="selectAppUserByInviteCode" parameterType="String" resultMap="AppUserResult">
+        <include refid="selectAppUserVo"/>
+        where invite_code = #{inviteCode}
+    </select>
+
+    <insert id="insertAppUser" parameterType="com.ruoyi.app.domain.AppUser" useGeneratedKeys="true" keyProperty="id">
+        insert into app_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="phone != null">phone,</if>
+            <if test="nickname != null">nickname,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="bindTime != null">bind_time,</if>
+            <if test="pidQrcode != null">pid_qrcode,</if>
+            <if test="inviteCode != null">invite_code,</if>
+            <if test="createdAt != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="phone != null">#{phone},</if>
+            <if test="nickname != null">#{nickname},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="bindTime != null">#{bindTime},</if>
+            <if test="pidQrcode != null">#{pidQrcode},</if>
+            <if test="inviteCode != null">#{inviteCode},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAppUser" parameterType="com.ruoyi.app.domain.AppUser">
+        update app_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="bindTime != null">bind_time = #{bindTime},</if>
+            <if test="pidQrcode != null">pid_qrcode = #{pidQrcode},</if>
+            <if test="inviteCode != null">invite_code = #{inviteCode},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAppUserById" parameterType="Long">
+        delete from app_user where id = #{id}
+    </delete>
+
+    <delete id="deleteAppUserByIds" parameterType="Long">
+          delete from app_user where id in
+          <foreach item="id" collection="array" open="(" separator="," close=")">
+              #{id}
+          </foreach>
+      </delete>
+
+</mapper>

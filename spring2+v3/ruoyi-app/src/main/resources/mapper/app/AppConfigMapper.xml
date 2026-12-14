@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppConfigMapper">
+
+    <resultMap type="com.ruoyi.app.domain.AppConfig" id="AppConfigResult">
+        <result property="id" column="id" />
+        <result property="title" column="title" />
+        <result property="content" column="content" />
+    </resultMap>
+
+    <sql id="selectAppConfigVo">
+        select id, title, content from app_config
+    </sql>
+
+    <select id="selectAppConfigList" parameterType="com.ruoyi.app.domain.AppConfig" resultMap="AppConfigResult">
+        <include refid="selectAppConfigVo"/>
+        <where>
+            <if test="id != null"> and id = #{id}</if>
+            <if test="title != null and title != ''"> and title like concat('%', #{title}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectAppConfigById" parameterType="Integer" resultMap="AppConfigResult">
+        <include refid="selectAppConfigVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertAppConfig" parameterType="com.ruoyi.app.domain.AppConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into app_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="content != null">content,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null">#{content},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAppConfig" parameterType="com.ruoyi.app.domain.AppConfig">
+        update app_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAppConfigById" parameterType="Integer">
+        delete from app_config where id = #{id}
+    </delete>
+
+    <delete id="deleteAppConfigByIds" parameterType="Integer">
+        delete from app_config where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

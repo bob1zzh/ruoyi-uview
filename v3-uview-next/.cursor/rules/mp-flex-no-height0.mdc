@@ -1,0 +1,45 @@
+---
+description: 小程序/App 禁止 flex:1 + height:0，避免页面空白不显示
+globs: "**/*.{vue,scss,css}"
+alwaysApply: true
+---
+
+# 小程序 / App Flex 高度禁忌
+
+在 UniApp 小程序/App 页面布局样式中：
+
+## 严禁
+
+同一元素同时使用：
+
+```css
+flex: 1;
+height: 0;
+```
+
+或等价写法（`flex:1` / `flex-grow:1` + `height:0`）。  
+微信小程序端会把高度算成 0，表现为**页面空白、列表不显示、内容区塌陷**。
+
+## 正确写法
+
+```css
+/* 占满剩余空间 */
+.content {
+  flex: 1;
+}
+
+/* 内部滚动区域需要约束时，用 min-height: 0，不要用 height: 0 */
+.scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+```
+
+## 自检清单
+
+写页面样式时自检：
+
+1. 是否存在 `flex: 1` 与同级/同元素 `height: 0`？→ 立即删除 `height: 0`
+2. 根 page 是否设置了正确高度（如 `min-height: 100vh`），再配合 `flex: 1`
+3. 不要把 `height: 0` 写在页面主容器或业务内容根节点上

@@ -1,0 +1,36 @@
+# Dependencies & build
+node_modules/
+**/node_modules/
+target/
+**/target/
+dist/
+**/dist/
+unpackage/
+**/unpackage/
+
+# IDE / OS
+.idea/
+**/.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# Java / Maven extras
+*.class
+*.jar
+!**/src/**/lib/*.jar
+.classpath
+.project
+.settings/
+
+# Local debug / secrets
+.dbg/
+**/.dbg/
+

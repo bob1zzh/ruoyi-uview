@@ -1,0 +1,39 @@
+---
+description: 后台 el-table 列宽默认均分，勿随意写死 width
+globs: spring2+v3/ruoyi-ui/**/*.vue
+alwaysApply: false
+---
+# 后台列表列宽规范
+
+## 默认：均分剩余
+
+用户**未特别指定**某列宽度时：
+
+- 内容列**不要**写死 `width` / `min-width`
+- 让 `el-table` 自动均分剩余宽度，视觉更均分
+- `align` 默认 `center`（与现有列表一致）
+
+```vue
+<!-- ✅ 无特殊要求：不写 width，均分剩余 -->
+<el-table-column label="昵称" align="center" prop="nickname" />
+<el-table-column label="手机号" align="center" prop="phone" />
+<el-table-column label="注册时间" align="center" prop="createdAt" />
+
+<!-- ❌ 无必要时不要随便加固定宽度 -->
+<el-table-column label="手机号" width="140" ... />
+```
+
+## 允许固定宽度的场景
+
+仅在有明确需要时固定宽度：
+
+| 列类型 | 说明 |
+|--------|------|
+| `type="selection"` | 多选列，可用较小固定宽度如 `50` |
+| 操作列 | 按钮较多时，可给合适 `width`，避免挤成一团 |
+| 用户明确要求 | 如「头像列固定 100」、「时间列 180」 |
+
+## 改列表时注意
+
+- 增删展示列后，除非用户指定宽度，否则保持内容列不写 `width`，继续均分剩余
+- 不要为了「看起来对齐」给每一列加不同固定宽度

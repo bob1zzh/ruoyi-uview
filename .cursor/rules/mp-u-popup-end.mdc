@@ -1,0 +1,52 @@
+---
+description: 小程序 u-popup 等浮层组件必须放在 template 最底部，避免遮挡页面
+globs: v3-uview-next/**/*.vue
+alwaysApply: false
+---
+
+# 小程序浮层组件放置规范
+
+## 强制约定
+
+使用以下浮层/弹层组件时，**必须放在页面 `<template>` 的最底部**（根节点内最后）：
+
+- `u-popup`
+- `u-modal`
+- `u-action-sheet`
+- `u-picker` / `u-datetime-picker`
+- `u-keyboard` / 其他带遮罩的弹出层
+
+原因：放在中间节点时，小程序端容易出现层级错乱、遮罩盖住整页、内容点不了或页面“假死空白”。
+
+## 正确写法
+
+```vue
+<template>
+  <view class="page">
+    <u-navbar title="标题" ... />
+    <view class="content">...</view>
+
+    <!-- ✅ 浮层统一放最底部 -->
+    <u-popup :show="show" mode="bottom" @close="show = false">
+      ...
+    </u-popup>
+  </view>
+</template>
+```
+
+## 错误写法
+
+```vue
+<template>
+  <view class="page">
+    <u-popup :show="show">...</u-popup>  <!-- ❌ 插在内容中间 -->
+    <view class="content">...</view>
+  </view>
+</template>
+```
+
+## 自检
+
+1. 页面是否有多个弹层？→ 全部集中放在 template 末尾
+2. 弹层是否写在 `v-for` / 列表 item 内部？→ 必须提出到页面根级末尾
+3. 关闭时是否同步改 `show`？→ 必须 `@close` 里关掉，避免遮罩残留

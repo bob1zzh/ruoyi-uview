@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppPetMapper">
+
+    <resultMap type="com.ruoyi.app.domain.AppPet" id="AppPetResult">
+        <result property="id" column="id" />
+        <result property="name" column="name" />
+        <result property="petType" column="pet_type" />
+        <result property="gender" column="gender" />
+        <result property="ageStage" column="age_stage" />
+        <result property="vaccineStatus" column="vaccine_status" />
+        <result property="sterilization" column="sterilization" />
+        <result property="deworming" column="deworming" />
+        <result property="city" column="city" />
+        <result property="district" column="district" />
+        <result property="description" column="description" />
+        <result property="image" column="image" />
+        <result property="images" column="images" />
+        <result property="publisherAvatar" column="publisher_avatar" />
+        <result property="status" column="status" />
+        <result property="publisherId" column="publisher_id" />
+        <result property="publisherName" column="publisher_name" />
+        <result property="publisherRealname" column="publisher_realname" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="selectAppPetVo">
+        select id, name, pet_type, gender, age_stage, vaccine_status, sterilization, deworming,
+               city, district, description, image, images, publisher_avatar, status, publisher_id, publisher_name,
+               publisher_realname, created_at, updated_at
+        from app_pet
+    </sql>
+
+    <select id="selectAppPetList" parameterType="com.ruoyi.app.domain.AppPet" resultMap="AppPetResult">
+        <include refid="selectAppPetVo"/>
+        <where>
+            <if test="name != null and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="petType != null"> and pet_type = #{petType}</if>
+            <if test="gender != null"> and gender = #{gender}</if>
+            <if test="status != null"> and status = #{status}</if>
+            <if test="city != null and city != ''"> and city like concat('%', #{city}, '%')</if>
+        </where>
+        order by id asc
+    </select>
+
+    <select id="selectAppPetById" parameterType="Long" resultMap="AppPetResult">
+        <include refid="selectAppPetVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertAppPet" parameterType="com.ruoyi.app.domain.AppPet" useGeneratedKeys="true" keyProperty="id">
+        insert into app_pet
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="petType != null">pet_type,</if>
+            <if test="gender != null">gender,</if>
+            <if test="ageStage != null">age_stage,</if>
+            <if test="vaccineStatus != null">vaccine_status,</if>
+            <if test="sterilization != null">sterilization,</if>
+            <if test="deworming != null">deworming,</if>
+            <if test="city != null">city,</if>
+            <if test="district != null">district,</if>
+            <if test="description != null">description,</if>
+            <if test="image != null">image,</if>
+            <if test="images != null">images,</if>
+            <if test="publisherAvatar != null">publisher_avatar,</if>
+            <if test="status != null">status,</if>
+            <if test="publisherId != null">publisher_id,</if>
+            <if test="publisherName != null">publisher_name,</if>
+            <if test="publisherRealname != null">publisher_realname,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="petType != null">#{petType},</if>
+            <if test="gender != null">#{gender},</if>
+            <if test="ageStage != null">#{ageStage},</if>
+            <if test="vaccineStatus != null">#{vaccineStatus},</if>
+            <if test="sterilization != null">#{sterilization},</if>
+            <if test="deworming != null">#{deworming},</if>
+            <if test="city != null">#{city},</if>
+            <if test="district != null">#{district},</if>
+            <if test="description != null">#{description},</if>
+            <if test="image != null">#{image},</if>
+            <if test="images != null">#{images},</if>
+            <if test="publisherAvatar != null">#{publisherAvatar},</if>
+            <if test="status != null">#{status},</if>
+            <if test="publisherId != null">#{publisherId},</if>
+            <if test="publisherName != null">#{publisherName},</if>
+            <if test="publisherRealname != null">#{publisherRealname},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAppPet" parameterType="com.ruoyi.app.domain.AppPet">
+        update app_pet
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="petType != null">pet_type = #{petType},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="ageStage != null">age_stage = #{ageStage},</if>
+            <if test="vaccineStatus != null">vaccine_status = #{vaccineStatus},</if>
+            <if test="sterilization != null">sterilization = #{sterilization},</if>
+            <if test="deworming != null">deworming = #{deworming},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="district != null">district = #{district},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="publisherAvatar != null">publisher_avatar = #{publisherAvatar},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="publisherId != null">publisher_id = #{publisherId},</if>
+            <if test="publisherName != null">publisher_name = #{publisherName},</if>
+            <if test="publisherRealname != null">publisher_realname = #{publisherRealname},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAppPetById" parameterType="Long">
+        delete from app_pet where id = #{id}
+    </delete>
+
+    <delete id="deleteAppPetByIds" parameterType="Long">
+          delete from app_pet where id in
+          <foreach item="id" collection="array" open="(" separator="," close=")">
+              #{id}
+          </foreach>
+      </delete>
+
+</mapper>

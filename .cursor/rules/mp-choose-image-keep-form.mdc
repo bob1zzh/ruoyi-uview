@@ -1,0 +1,65 @@
+---
+description: 小程序选图返回后禁止整表重载，避免未保存字段被清空
+globs: v3-uview-next/**/*.vue
+alwaysApply: false
+---
+
+# 选图不要丢掉表单其它数据
+
+微信选图（`uni.chooseImage` / `chooseMedia` / `u-upload`）会离开页面再回来，**必然再进 `onShow`**。若此时重新请求并把结果整份赋给 `form`，用户已填的昵称、地址等会被盖掉，刚选的图也可能被旧数据冲掉。
+
+## 强制约定
+
+1. **有选图的页面，资料只在 `onLoad` 拉一次**。`onShow` 不要无条件 `this.form = res.data` / `loadInfo()`。
+2. **选图前打标记**，`onShow` 见到标记直接返回，不刷新表单。
+3. **上传成功只改图片字段**（如 `this.form.avatar = url`），禁止用上传结果或详情接口整体替换 `form`。
+4. 必须回填时按字段合并，**保留用户已改、接口没带回的项**。
+
+## 正确写法
+
+```javascript
+onLoad() {
+  this.loadInfo()
+},
+onShow() {
+  if (this.pickingImage) {
+    this.pickingImage = false
+    return
+  }
+},
+changeAvatar() {
+  this.pickingImage = true
+  uni.chooseImage({
+    count: 1,
+    success: async (res) => {
+      const path = res.tempFilePaths && res.tempFilePaths[0]
+      if (!path) return
+      const up = await this.$tools.upload(path)
+      const url = (up && (up.url || up.fileName)) || ''
+      if ((up.code === 0 || up.code === 200) && url) {
+        this.form.avatar = url
+      }
+    },
+    fail: () => {
+      this.pickingImage = false
+    }
+  })
+}
+```
+
+## 禁止
+
+```javascript
+onShow() {
+  this.loadInfo() // 选图回来会把未保存字段清掉
+},
+success: async (res) => {
+  this.form = up.data // 只剩图片，其它字段丢失
+}
+```
+
+## 自检
+
+1. 先改昵称再选头像，回来昵称是否还在？
+2. 成功回调是否只写了图片字段？
+3. `onShow` 是否在选图标记为真时跳过整表刷新？

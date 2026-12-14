@@ -1,0 +1,61 @@
+---
+description: 小程序/App 列表页顶部固定，仅内容区滚动
+globs: v3-uview-next/**/*.{vue,scss,css}
+alwaysApply: false
+---
+
+# 小程序 / App 顶部固定 + 内容区滚动
+
+做 UniApp 列表/业务页（如超市、报修、工作台）时：
+
+## 目标结构
+
+- **顶部固定**：导航栏、副标题、搜索、筛选 Tab、积分条等不随列表滚动
+- **仅内容区滚动**：商品/订单/记录列表放在独立 `scroll-view` 内滑动
+
+## 推荐写法
+
+```vue
+<view class="page">
+  <view class="page__header">
+    <!-- navbar / 搜索 / tabs 等固定区 -->
+  </view>
+  <scroll-view class="page__scroll" scroll-y>
+    <!-- 仅列表/业务内容 -->
+  </scroll-view>
+  <!-- 可选底部栏 footer：flex-shrink: 0 -->
+</view>
+```
+
+```css
+.page {
+  height: 100vh;          /* 不要只用 min-height: 100vh */
+  overflow: hidden;       /* 禁止整页跟着滚 */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.page__header {
+  flex-shrink: 0;         /* 顶部不被挤扁、不滚走 */
+}
+.page__scroll {
+  flex: 1;
+  min-height: 0;          /* 允许在 flex 里正确算出剩余高度；禁止用 height: 0 */
+}
+.footer {
+  flex-shrink: 0;
+}
+```
+
+## 严禁
+
+1. 整页用页面原生滚动带动顶部一起走（顶部写进同一大段可滚动内容里）
+2. `.page` 仅 `min-height: 100vh` 且无 `overflow: hidden`（内容一长整页仍会滚）
+3. 滚动区使用 `flex: 1` + `height: 0`（小程序易整页空白，见 `mp-flex-no-height0`）
+
+## 自检
+
+1. 顶部是否在 `page__header`（或同等 `flex-shrink: 0` 容器）？
+2. `.page` 是否 `height: 100vh; overflow: hidden; display: flex; flex-direction: column`？
+3. 列表是否单独 `scroll-view` + `flex: 1; min-height: 0`？
+4. 有底部按钮时是否也 `flex-shrink: 0`，未压进滚动区？
