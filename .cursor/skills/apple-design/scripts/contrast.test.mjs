@@ -1,7 +1,9 @@
 // Run with: node --test scripts/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -80,10 +82,37 @@ test('a folha do skill passa em todos os pares de texto, claro e escuro', async 
   }
 });
 
+test('sem --red-fill, como nas folhas feitas da versão anterior, o botão destrutivo é conferido com --red', async () => {
+  const css = await readFile(path.join(root, 'assets/apple-style.css'), 'utf8');
+  const v = themeVars(css.replace(/^\s*--red-fill:.*\n/gm, ''));
+  for (const [mode, vars] of [['claro', v.light], ['escuro', v.dark]]) {
+    assert.equal(vars['--red-fill'], undefined);
+    const pair = textPairs(vars).find((p) => p.name === 'branco / botão destrutivo');
+    assert.ok(pair, `${mode}: par não verificado`);
+    assert.deepEqual(pair.bg, composite(parseColor(vars['--red'])), mode);
+  }
+});
+
 test('references/tokens.md bate com assets/apple-style.css', async () => {
   const css = await readFile(path.join(root, 'assets/apple-style.css'), 'utf8');
   const md = await readFile(path.join(root, 'references/tokens.md'), 'utf8');
   const { rows, problems } = checkTokenTable(md, css);
   assert.ok(rows >= 5, `só ${rows} linhas de token encontradas`);
   assert.deepEqual(problems, []);
+});
+
+test('roda pela linha de comando também quando chamado por um link simbólico, com ou sem --preserve-symlinks-main', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'contrast-'));
+  try {
+    const link = path.join(dir, 'contrast.mjs');
+    await symlink(path.join(here, 'contrast.mjs'), link);
+    for (const flags of [[], ['--preserve-symlinks-main']]) {
+      const result = spawnSync(process.execPath, [...flags, link, '--fg', '#999999', '--bg', '#ffffff'], { encoding: 'utf8' });
+      const how = flags.join(' ') || 'sem opções';
+      assert.equal(result.status, 1, `${how}\nstdout: ${result.stdout}\nstderr: ${result.stderr}`);
+      assert.match(result.stdout, /2\.85:1/, how);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
