@@ -35,11 +35,19 @@ Whether publishing the full text is permitted is a question for a lawyer, not fo
 
 ## Not verified here
 
-- Hex and RGB values for system colors. Apple publishes them as images, so the page text has none.
+- Hex values for semantic colors such as `label` and `systemGroupedBackground`. Apple's color page names them without values. The system colors and grays do have values: see `color.md › Specifications › System colors` and `color.md › Specifications › iOS, iPadOS system gray colors`.
 - Control sizes for visionOS, tvOS, and watchOS. The upstream `accessibility.md` covers iOS, iPadOS, and macOS only. The values in `tokens.md` come from Apple's full Accessibility page, a copy checked on 2026-10-03.
 - The content of the Apple Pay and iPhone Duo pages, which the review modes cite. Read them before relying on a specific claim.
 - Framework API names in `cross-platform.md`. Check each one against the version of the framework you use.
 - Portuguese label strings in `pt-br-copy.md`. They are suggestions until checked against iOS in Portuguese.
+
+## This project
+
+This copy lives in `ruoyi-uview` at `.cursor/skills/apple-design/`. It follows
+[dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill). Project additions:
+uni-app, uView Next, Vue 3, and Element Plus names in `SKILL.md`, `.cursorrules`, `AGENTS.md`,
+and `references/cross-platform.md`, so reviews of the mini-program client and the admin UI use
+those frameworks' component names.
 
 ## Plugin manifests
 
